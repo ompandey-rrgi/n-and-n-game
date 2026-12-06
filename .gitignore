@@ -1,0 +1,68 @@
+# Unity generated files
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# MemoryCaptured snapshots
+MemoryCaptures/
+
+# Asset meta files should only be ignored when the corresponding asset is also ignored
+!/[Aa]ssets/**/*.meta
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Visual Studio
+*.sln
+*.csproj
+*.unityproj
+
+# Rider
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+Builds/
+*.apk
+*.aab
+*.ipa
+
+# Keystore (NEVER commit!)
+keystore/
+*.keystore
+*.jks
+credentials.txt
+
+# Local settings
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Addressables
+[Aa]ddressable[Aa]ssetsData/
+*.bin*
+
+# Profiling
+*.profraw
+
+# Rider/ReSharper
+_ReSharper*/
+*.dotCover
+
+# Backup
+*~
+*.bak
+*.tmp
