@@ -92,12 +92,18 @@ namespace NaitikAndNitish.World
             GameManager.Instance.UIManager.ShowNotification("Rested. Some health & stamina restored.", 2f);
             
             // Return after short delay
-            Invoke(nameof(DelayedWake), 
-            {
-                if (wakePosition != null)
-                    player.TeleportTo(wakePosition.position, wakePosition.rotation);
-                player.EndInteraction();
-            }, 3f);
+            Invoke(nameof(DelayedWake), 3f);
+        }
+    }
+
+    void DelayedWake()
+    {
+        if (wakePosition != null)
+        {
+            var player = NaitikAndNitish.GameManager.Instance.GetActiveController();
+            if (player != null)
+                player.TeleportTo(wakePosition.position, wakePosition.rotation);
+            player?.EndInteraction();
         }
     }
 }
