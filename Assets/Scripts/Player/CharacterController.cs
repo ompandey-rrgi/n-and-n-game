@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using NaitikAndNitish.Core;
+using NaitikAndNitish.World;
 
 namespace NaitikAndNitish.Player
 {

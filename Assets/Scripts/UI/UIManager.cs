@@ -79,7 +79,7 @@ namespace NaitikAndNitish.UI
         private System.Action<bool, int> currentMinigameCallback;
         private System.Action<bool> currentBoolCallback;
         private System.Action<int> currentIntCallback;
-        private System.Action<Recipe> currentRecipeCallback;
+        private System.Action<KitchenInteractable.Recipe> currentRecipeCallback;
         
         private void Awake()
         {

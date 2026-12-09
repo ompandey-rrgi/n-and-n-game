@@ -46,9 +46,8 @@ namespace NaitikAndNitish.World
                 audioSource = gameObject.AddComponent<AudioSource>();
         }
         
-        protected override void Start()
+        protected virtual void Start()
         {
-            base.Start();
             
             // Check mission flags for auto-unlock
             if (autoUnlockOnMission && !string.IsNullOrEmpty(unlockMissionFlag))
