@@ -75,7 +75,7 @@ namespace NaitikAndNitish.Core
             pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
             
             // Zoom with pinch or scroll
-            float scroll = Mouse.current?.scroll.ReadValue().y ?? 0;
+            float scroll = UnityEngine.Input.mousePosition?.scroll.ReadValue().y ?? 0;
             if (scroll != 0)
             {
                 targetDistance = Mathf.Clamp(targetDistance - scroll * zoomSpeed * Time.deltaTime, minDistance, maxDistance);

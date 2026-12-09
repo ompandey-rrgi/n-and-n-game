@@ -7,13 +7,13 @@ namespace NaitikAndNitish.World
     public class DoorInteractable : Interactable
     {
         [Header("Door Settings")]
-        [SerializeField] private string buildingID = "";
+        [SerializeField] public string buildingID = "";
         [SerializeField] private string interiorSceneName = "";
         [SerializeField] private Transform interiorEntryPoint;
         [SerializeField] private Transform interiorExitPoint;
         [SerializeField] private Transform exteriorEntryPoint;
         [SerializeField] private Transform exteriorExitPoint;
-        [SerializeField] private LocationType targetLocation = LocationType.Interior;
+        [SerializeField] public LocationType targetLocation = LocationType.Interior;
         [SerializeField] private bool requiresKey = false;
         [SerializeField] private string requiredKeyID = "";
         [SerializeField] private bool isLocked = false;

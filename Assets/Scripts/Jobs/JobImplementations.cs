@@ -56,7 +56,7 @@ namespace NaitikAndNitish.Jobs
             if (pickupPoints.Count == 0 || dropoffPoints.Count == 0) { CompleteJob(false); return; }
             
             // Pick random pickup
-            currentDestination = pickupPoints[Random.Range(0, pickupPoints.Count)];
+            currentDestination = pickupPoints[UnityEngine.Random.Range(0, pickupPoints.Count)];
             isDriving = true;
             
             // Set navigation
@@ -80,7 +80,7 @@ namespace NaitikAndNitish.Jobs
                 if (currentDestination.CompareTag("TaxiPickup"))
                 {
                     // Pick up passenger
-                    currentDestination = dropoffPoints[Random.Range(0, dropoffPoints.Count)];
+                    currentDestination = dropoffPoints[UnityEngine.Random.Range(0, dropoffPoints.Count)];
                     if (vehicleAgent != null) vehicleAgent.SetDestination(currentDestination.position);
                     GameManager.Instance.UIManager.UpdateTaxiHUD("Drop off passenger", passengersDelivered, targetPassengers);
                 }
@@ -96,7 +96,7 @@ namespace NaitikAndNitish.Jobs
                     }
                     else
                     {
-                        Invoke(nameof(StartNextFare), 2f);
+                        StartCoroutine(Delayed(StartNextFare), 2f);
                     }
                 }
             }
@@ -138,7 +138,7 @@ namespace NaitikAndNitish.Jobs
             // Shuffle and limit
             for (int i = 0; i < tasks.Count; i++)
             {
-                int r = Random.Range(i, tasks.Count);
+                int r = UnityEngine.Random.Range(i, tasks.Count);
                 (tasks[i], tasks[r]) = (tasks[r], tasks[i]);
             }
             
@@ -305,7 +305,7 @@ namespace NaitikAndNitish.Jobs
             }
             
             currentQuestion++;
-            Invoke(nameof(AskNextQuestion), 1f);
+            StartCoroutine(Delayed(AskNextQuestion), 1f);
         }
         
         public override void UpdateJob() { }
@@ -339,7 +339,7 @@ namespace NaitikAndNitish.Jobs
             for (int i = 0; i < target; i++)
             {
                 tasks.Add(new FilingTask { 
-                    category = (FilingCategory)Random.Range(0, 4),
+                    category = (FilingCategory)UnityEngine.Random.Range(0, 4),
                     fileName = $"Document_{i+1}"
                 });
             }
@@ -416,7 +416,7 @@ namespace NaitikAndNitish.Jobs
                 var npcs = Physics.OverlapSphere(worker.transform.position, 10f, LayerMask.GetMask("NPC"));
                 if (npcs.Length > 0)
                 {
-                    var target = npcs[Random.Range(0, npcs.Length)];
+                    var target = npcs[UnityEngine.Random.Range(0, npcs.Length)];
                     float dist = Vector3.Distance(worker.transform.position, target.transform.position);
                     
                     if (dist < 3f)
@@ -431,7 +431,7 @@ namespace NaitikAndNitish.Jobs
                 yield return new WaitForSeconds(1f);
             }
             
-            CompleteJob(true, successful * Random.Range(200, 2000));
+            CompleteJob(true, successful * UnityEngine.Random.Range(200, 2000));
         }
         
         private void OnPickpocketResult(bool success, int stolen)
@@ -446,7 +446,7 @@ namespace NaitikAndNitish.Jobs
             else
             {
                 // Chance to get caught
-                if (Random.value < 0.3f)
+                if (UnityEngine.Random.value < 0.3f)
                 {
                     GameManager.Instance.UIManager.ShowNotification("Caught! Running away...", 2f);
                     // Increase wanted level
@@ -484,7 +484,7 @@ namespace NaitikAndNitish.Jobs
             var houses = WorldManager.Instance.buildingInteriors;
             if (houses.Count == 0) { CompleteJob(false); return; }
             
-            targetHouse = houses[Random.Range(0, houses.Count)];
+            targetHouse = houses[UnityEngine.Random.Range(0, houses.Count)];
             
             // Teleport to house exterior
             worker.TeleportTo(targetHouse.GetEntryPosition(), Quaternion.identity);
@@ -523,7 +523,7 @@ namespace NaitikAndNitish.Jobs
             // Spawn loot objects in rooms
             foreach (var room in targetHouse.rooms)
             {
-                int lootCount = Random.Range(1, 3);
+                int lootCount = UnityEngine.Random.Range(1, 3);
                 for (int i = 0; i < lootCount; i++)
                 {
                     // Instantiate loot prefab
@@ -776,4 +776,16 @@ namespace NaitikAndNitish.Jobs
         public override void UpdateJob() { }
         public override void Cleanup() { GameManager.Instance.UIManager.HidePrisonSnitchHUD(); }
     }
+
+        // === HELPER METHODS ===
+        System.Collections.IEnumerator Delayed(System.Action action, float delay)
+        {
+            yield return new UnityEngine.WaitForSeconds(delay);
+            action();
+        }
+        System.Collections.IEnumerator DelayedAction(System.Action action)
+        {
+            yield return new UnityEngine.WaitForSeconds(1f);
+            action();
+        }
 }

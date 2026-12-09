@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using NaitikAndNitish.Core;
@@ -8,8 +9,8 @@ namespace NaitikAndNitish.World
     public class Interactable : MonoBehaviour
     {
         [Header("Interaction Settings")]
-        [SerializeField] private InteractionType interactionType;
-        [SerializeField] private string promptText = "Interact";
+        [SerializeField] protected InteractionType interactionType;
+        [SerializeField] protected string promptText = "Interact";
         [SerializeField] private float interactionDuration = 0f; // 0 = instant
         [SerializeField] private bool requireSpecificCharacter = false;
         [SerializeField] private CharacterType requiredCharacter;
@@ -28,7 +29,7 @@ namespace NaitikAndNitish.World
         private Material originalMaterial;
         private Renderer objectRenderer;
         private bool isPlayerInRange = false;
-        private NaitikAndNitish.Player.CharacterController currentInteractor;
+        protected NaitikAndNitish.Player.CharacterController currentInteractor;
         private float interactionTimer = 0f;
         private bool isInteracting = false;
         

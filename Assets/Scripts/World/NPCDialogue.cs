@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using NaitikAndNitish.Core;
+using NaitikAndNitish.UI;
 using NaitikAndNitish.Player;
 
 namespace NaitikAndNitish.World

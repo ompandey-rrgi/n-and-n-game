@@ -238,3 +238,12 @@ namespace NaitikAndNitish.Core
         public static implicit operator QuaternionSerializable(Quaternion q) => new QuaternionSerializable(q);
     }
 }
+
+[System.Serializable]
+public class ItemStats
+{
+    public int damage = 10;
+    public float range = 2f;
+    public float fireRate = 1f;
+    public int breakChance = 5; // percent chance to break on use
+}

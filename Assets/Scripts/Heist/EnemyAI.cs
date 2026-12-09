@@ -77,7 +77,7 @@ namespace NaitikAndNitish.Heist
             
             if (patrolPoints.Count > 0)
             {
-                currentPatrolIndex = Random.Range(0, patrolPoints.Count);
+                currentPatrolIndex = UnityEngine.UnityEngine.Random.Range(0, patrolPoints.Count);
                 SetDestination(patrolPoints[currentPatrolIndex].position);
             }
         }
@@ -163,7 +163,7 @@ namespace NaitikAndNitish.Heist
             if (!agent.pathPending && agent.remainingDistance < 0.5f)
             {
                 stateTimer = 0f;
-                currentPatrolIndex = randomPatrol ? Random.Range(0, patrolPoints.Count) : (currentPatrolIndex + 1) % patrolPoints.Count;
+                currentPatrolIndex = randomPatrol ? UnityEngine.UnityEngine.Random.Range(0, patrolPoints.Count) : (currentPatrolIndex + 1) % patrolPoints.Count;
                 Invoke(nameof(ContinuePatrol), patrolWaitTime);
             }
         }

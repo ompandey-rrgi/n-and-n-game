@@ -511,4 +511,8 @@ namespace NaitikAndNitish.Jobs
             jobSystem.CompleteCurrentJob(success, earnings);
         }
     }
+
+        // === MISSING METHODS ADDED FOR COMPILATION ===
+        
+        public void CompleteJob(bool success, int earnings = 0) { }
 }

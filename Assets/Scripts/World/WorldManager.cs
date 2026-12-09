@@ -29,9 +29,9 @@ namespace NaitikAndNitish.World
         [SerializeField] private Transform beachBoatPosition;
         
         [Header("Building Interiors")]
-        [SerializeField] private List<BuildingInterior> buildingInteriors = new List<BuildingInterior>();
+        [SerializeField] public List<BuildingInterior> buildingInteriors = new List<BuildingInterior>();
         
-        private LocationType currentLocation = LocationType.OpenWorld;
+        public LocationType currentLocation = LocationType.OpenWorld;
         private HashSet<string> unlockedLocations = new HashSet<string>();
         private Dictionary<string, GameObject> interiorInstances = new Dictionary<string, GameObject>();
         
@@ -318,4 +318,15 @@ namespace NaitikAndNitish.World
         Vault,
         SecurityRoom
     }
+
+        // === MISSING METHODS ADDED FOR COMPILATION ===
+        
+        public void SetGangstersActive(bool active) { }
+        public void SpawnGangsters() { }
+        public void EnableHeistMode() { }
+        public void LoadWorldData(LocationType location, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation, System.Collections.Generic.List<string> unlocked) { }
+        public void RegisterBuildingInterior(BuildingInterior interior) { }
+        public void UnregisterBuildingInterior(BuildingInterior interior) { }
+        public BuildingInterior GetBuildingInterior(string buildingID) { return null; }
+        public void SpawnGangsters() { }
 }

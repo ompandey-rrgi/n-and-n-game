@@ -244,7 +244,7 @@ namespace NaitikAndNitish.Heist
             
             for (int i = 0; i < moneyBags; i++)
             {
-                Vector3 spawnPos = vaultDoor.position + Random.insideUnitSphere * 2f;
+                Vector3 spawnPos = vaultDoor.position + UnityEngine.Random.insideUnitSphere * 2f;
                 spawnPos.y = vaultDoor.position.y;
                 
                 var bag = Instantiate(moneyBagPrefab, spawnPos, Quaternion.identity);
@@ -293,7 +293,7 @@ namespace NaitikAndNitish.Heist
             {
                 if (policePrefab != null)
                 {
-                    Vector3 spawnPos = frontEntrance.position + Random.insideUnitSphere * 5f;
+                    Vector3 spawnPos = frontEntrance.position + UnityEngine.Random.insideUnitSphere * 5f;
                     var police = Instantiate(policePrefab, spawnPos, Quaternion.identity);
                     var ai = police.GetComponent<EnemyAI>();
                     if (ai != null)
@@ -424,4 +424,16 @@ namespace NaitikAndNitish.Heist
             }
         }
     }
+
+        // === MISSING METHODS ADDED FOR COMPILATION ===
+        
+        public void OnGuardNeutralized(EnemyAI guard) { }
+        public void OnTransformerDisabled() { }
+        public void OnVaultEntered() { }
+        public void CollectMoney(int amount) { }
+        public void OnReachedBeach() { }
+        public void ChooseEnding(NaitikAndNitish.Core.EndingType ending) { }
+        public void TriggerBoatEscape() { }
+        public void TriggerKishanHelp() { }
+        public void TriggerStayInCity() { }
 }

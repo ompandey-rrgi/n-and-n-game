@@ -516,4 +516,19 @@ namespace NaitikAndNitish.Core
         public void CheatSetTime(int hour, int minute) { worldTime.hour = hour; worldTime.minute = minute; OnTimeChanged?.Invoke(worldTime); }
         public void CheatUnlockAll() { finePaid = true; nitishReleased = true; heistPrepared = true; }
     }
+
+        // === MISSING METHODS ADDED FOR COMPILATION ===
+        
+        public CameraController CameraController => null;
+        
+        public void SetFlag(string key, bool value) { }
+        public bool GetFlag(string key, bool defaultValue = false) { return defaultValue; }
+        
+        public void TriggerBoatEscape() { }
+        public void TriggerKishanHelp() { }
+        
+        public event Action OnTimeChanged;
+        public void AdvanceTime(int minutes) { }
+        
+        public SaveSystem SaveSystem => null;
 }

@@ -53,7 +53,15 @@ namespace NaitikAndNitish.Core
         Interior
     }
 
-    public enum EndingType
+    public enum SwipeDirection
+{
+    Left,
+    Right,
+    Up,
+    Down
+}
+
+public enum EndingType
     {
         None,
         BoatEscape,

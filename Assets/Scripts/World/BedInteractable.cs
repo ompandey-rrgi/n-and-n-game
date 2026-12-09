@@ -92,7 +92,7 @@ namespace NaitikAndNitish.World
             GameManager.Instance.UIManager.ShowNotification("Rested. Some health & stamina restored.", 2f);
             
             // Return after short delay
-            Invoke(() => 
+            Invoke(nameof(DelayedWake), 
             {
                 if (wakePosition != null)
                     player.TeleportTo(wakePosition.position, wakePosition.rotation);
