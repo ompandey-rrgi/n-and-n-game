@@ -345,4 +345,10 @@ namespace NaitikAndNitish.Player
         public void TriggerInteract() => TryInteract();
     }
 
-    // === MISSING PROPERTIES ADDED FOR COMPILATION ===    public float height { get => 2f; set { } }    public float radius { get => 0.5f; set { } }    public UnityEngine.Vector3 center { get => UnityEngine.Vector3.zero; set { } }    public bool isGrounded => true;    public UnityEngine.CollisionFlags Move(UnityEngine.Vector3 motion) { return UnityEngine.CollisionFlags.None; }}
+    // === MISSING PROPERTIES ADDED FOR COMPILATION ===
+    public float height { get => 2f; set { } }
+    public float radius { get => 0.5f; set { } }
+    public UnityEngine.Vector3 center { get => UnityEngine.Vector3.zero; set { } }
+    public bool isGrounded => true;
+    public UnityEngine.CollisionFlags Move(UnityEngine.Vector3 motion) { return UnityEngine.CollisionFlags.None; }
+}
