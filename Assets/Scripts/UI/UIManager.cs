@@ -1551,42 +1551,42 @@ namespace NaitikAndNitish.UI
         }
     }
 
-        // === MISSING METHODS ADDED FOR COMPILATION ===
+                // === MISSING METHODS ADDED FOR COMPILATION ===
         
-        public void UpdateCharacterUI() { }
-        public void ShowDialogue(string speaker, string text, System.Action onNext = null) { }
-        public void UpdateDialogue(string speaker, string text) { }
-        public void HideDialogue() { }
+                public void UpdateCharacterUI() { }
+                public void ShowDialogue(string speaker, string text, System.Action onNext = null) { }
+                public void UpdateDialogue(string speaker, string text) { }
+                public void HideDialogue() { }
         
-        public void ShowSleepMenu(int hours, int heal, int stamina, System.Action onSleep, System.Action onRest) { }
-        public void ShowSofaMenu(System.Action onSit, System.Action onWatchTV, System.Action onStand) { }
-        public void ShowTVChannels() { }
-        public void ShowTVChannelMenu(System.Collections.Generic.List<TVInteractable.TVChannel> channels, int currentIndex, System.Action<int> onChange, System.Action onClose) { }
-        public void ShowKitchenMenu(System.Collections.Generic.List<KitchenInteractable.Recipe> recipes, NaitikAndNitish.Player.CharacterController player, System.Action<KitchenInteractable.Recipe> onCook, System.Action<KitchenInteractable.Recipe> onEat) { }
-        public void ShowRestaurantMenu(System.Collections.Generic.List<KitchenInteractable.Recipe> recipes, int baseCost, System.Action<KitchenInteractable.Recipe> onOrder) { }
-        public void OpenShop(NaitikAndNitish.World.ShopSystem shop) { }
-        public void OpenJobBoard() { }
-        public void OpenATM() { }
-        public void OpenInventory() { }
-        public void OpenCharacterMenu() { }
-        public void OpenMissionPanel() { }
-        public void OpenMap() { }
-        public void OpenSettings() { }
-        public void ShowNotification(string message, float duration = 3f) { }
-        public void UpdatePaisaDisplay(int paisa) { }
-        public void UpdateHealthDisplay(int current, int max) { }
-        public void UpdateStaminaDisplay(float current, float max) { }
-        public void ShowTaxiHUD(int target) { }
-        public void UpdateTaxiHUD(string status, int current, int target) { }
-        public void HideTaxiHUD() { }
-        public void ShowCleaningHUD(int target) { }
-        public void UpdateCleaningHUD(string task, int current, int target) { }
-        public void HideCleaningHUD() { }
-        public void ShowTeachingHUD(int target) { }
-        public void UpdateTeachingHUD(int current, int target) { }
-        public void HideTeachingHUD() { }
-        public void ShowStaffHUD(int target) { }
-        public void UpdateStaffHUD(int current, int target) { }
+                public void ShowSleepMenu(int hours, int heal, int stamina, System.Action onSleep, System.Action onRest) { }
+                public void ShowSofaMenu(System.Action onSit, System.Action onWatchTV, System.Action onStand) { }
+                public void ShowTVChannels() { }
+                public void ShowTVChannelMenu(System.Collections.Generic.List<TVInteractable.TVChannel> channels, int currentIndex, System.Action<int> onChange, System.Action onClose) { }
+                public void ShowKitchenMenu(System.Collections.Generic.List<KitchenInteractable.Recipe> recipes, NaitikAndNitish.Player.CharacterController player, System.Action<KitchenInteractable.Recipe> onCook, System.Action<KitchenInteractable.Recipe> onEat) { }
+                public void ShowRestaurantMenu(System.Collections.Generic.List<KitchenInteractable.Recipe> recipes, int baseCost, System.Action<KitchenInteractable.Recipe> onOrder) { }
+                public void OpenShop(NaitikAndNitish.World.ShopSystem shop) { }
+                public void OpenJobBoard() { }
+                public void OpenATM() { }
+                public void OpenInventory() { }
+                public void OpenCharacterMenu() { }
+                public void OpenMissionPanel() { }
+                public void OpenMap() { }
+                public void OpenSettings() { }
+                public void ShowNotification(string message, float duration = 3f) { }
+                public void UpdatePaisaDisplay(int paisa) { }
+                public void UpdateHealthDisplay(int current, int max) { }
+                public void UpdateStaminaDisplay(float current, float max) { }
+                public void ShowTaxiHUD(int target) { }
+                public void UpdateTaxiHUD(string status, int current, int target) { }
+                public void HideTaxiHUD() { }
+                public void ShowCleaningHUD(int target) { }
+                public void UpdateCleaningHUD(string task, int current, int target) { }
+                public void HideCleaningHUD() { }
+                public void ShowTeachingHUD(int target) { }
+                public void UpdateTeachingHUD(int current, int target) { }
+                public void HideTeachingHUD() { }
+                public void ShowStaffHUD(int target) { }
+                public void UpdateStaffHUD(int current, int target) { }
         public void HideStaffHUD() { }
         public void ShowPickpocketHUD(int target) { }
         public void UpdatePickpocketHUD(int current, int target) { }
@@ -1613,11 +1613,12 @@ namespace NaitikAndNitish.UI
         public void UpdateHeistMoney(int collected) { }
         public void ShowHeistPreparationPrompt() { }
         public void OpenHeistPlanner() { }
-        public void PlayEndingCutscene(GameEnums.EndingType ending) { }
+        public void PlayEndingCutscene(NaitikAndNitish.Core.EndingType ending) { }
         public void ShowEndingChoices() { }
         public void OnCharacterSwitched(NaitikAndNitish.Core.CharacterType type) { }
         public void UpdateAllHUD() { }
         public void TogglePause() { }
         public void OpenSettings() { }
         public void CloseSettings() { }
+        
 }

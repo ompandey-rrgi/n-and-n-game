@@ -512,7 +512,4 @@ namespace NaitikAndNitish.Jobs
         }
     }
 
-        // === MISSING METHODS ADDED FOR COMPILATION ===
-        
-        public void CompleteJob(bool success, int earnings = 0) { }
-}
+        // === MISSING METHODS ADDED FOR COMPILATION ===        public void CompleteJob(bool success, int earnings = 0) { }}

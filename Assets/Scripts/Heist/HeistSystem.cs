@@ -426,7 +426,7 @@ namespace NaitikAndNitish.Heist
     }
 
         // === MISSING METHODS ADDED FOR COMPILATION ===
-        
+
         public void OnGuardNeutralized(EnemyAI guard) { }
         public void OnTransformerDisabled() { }
         public void OnVaultEntered() { }
@@ -436,4 +436,5 @@ namespace NaitikAndNitish.Heist
         public void TriggerBoatEscape() { }
         public void TriggerKishanHelp() { }
         public void TriggerStayInCity() { }
+
 }

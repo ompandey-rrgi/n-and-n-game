@@ -319,9 +319,9 @@ namespace NaitikAndNitish.World
         SecurityRoom
     }
 
-        // === MISSING METHODS ADDED FOR COMPILATION ===
+                // === MISSING METHODS ADDED FOR COMPILATION ===
         
-        public void SetGangstersActive(bool active) { }
+                public void SetGangstersActive(bool active) { }
         public void SpawnGangsters() { }
         public void EnableHeistMode() { }
         public void LoadWorldData(LocationType location, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation, System.Collections.Generic.List<string> unlocked) { }
@@ -329,4 +329,5 @@ namespace NaitikAndNitish.World
         public void UnregisterBuildingInterior(BuildingInterior interior) { }
         public BuildingInterior GetBuildingInterior(string buildingID) { return null; }
         public void SpawnGangsters() { }
+        
 }
