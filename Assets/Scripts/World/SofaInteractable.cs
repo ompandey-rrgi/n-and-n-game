@@ -22,7 +22,7 @@ namespace NaitikAndNitish.World
             promptText = "Sit / Watch TV";
         }
         
-        protected override void HandleSofaInteraction(CharacterController player)
+        protected override void HandleSofaInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             if (!isSitting)
             {
@@ -38,7 +38,7 @@ namespace NaitikAndNitish.World
             }
         }
         
-        private void SitDown(CharacterController player)
+        private void SitDown(NaitikAndNitish.Player.CharacterController player)
         {
             if (sitPosition != null)
             {
@@ -56,7 +56,7 @@ namespace NaitikAndNitish.World
             player.EndInteraction();
         }
         
-        private void WatchTV(CharacterController player)
+        private void WatchTV(NaitikAndNitish.Player.CharacterController player)
         {
             SitDown(player);
             
@@ -67,7 +67,7 @@ namespace NaitikAndNitish.World
             }
         }
         
-        private void StandUp(CharacterController player)
+        private void StandUp(NaitikAndNitish.Player.CharacterController player)
         {
             if (exitPosition != null)
             {
@@ -92,7 +92,7 @@ namespace NaitikAndNitish.World
             player.EndInteraction();
         }
         
-        private System.Collections.IEnumerator RegenerateStamina(CharacterController player)
+        private System.Collections.IEnumerator RegenerateStamina(NaitikAndNitish.Player.CharacterController player)
         {
             while (isSitting)
             {
@@ -104,7 +104,7 @@ namespace NaitikAndNitish.World
             }
         }
         
-        public override void OnPlayerExitRange(CharacterController player)
+        public override void OnPlayerExitRange(NaitikAndNitish.Player.CharacterController player)
         {
             base.OnPlayerExitRange(player);
             if (isSitting && currentInteractor == player)

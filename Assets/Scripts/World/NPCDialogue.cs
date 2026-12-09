@@ -27,11 +27,11 @@ namespace NaitikAndNitish.World
         [Header("Shop")]
         [SerializeField] private ShopInventory shopInventory;
         
-        private CharacterController currentSpeaker;
+        private NaitikAndNitish.Player.CharacterController currentSpeaker;
         private DialogueNode currentNode;
         private bool isInDialogue = false;
         
-        public void StartDialogue(CharacterController player)
+        public void StartDialogue(NaitikAndNitish.Player.CharacterController player)
         {
             currentSpeaker = player;
             isInDialogue = true;

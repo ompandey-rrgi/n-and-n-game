@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using NaitikAndNitish.Core;
 using NaitikAndNitish.Player;
+using NaitikAndNitish.World;
 
 namespace NaitikAndNitish.Jobs
 {
@@ -20,7 +22,7 @@ namespace NaitikAndNitish.Jobs
         
         // Active job
         private JobBase currentJob;
-        private CharacterController activeWorker;
+        private NaitikAndNitish.Player.CharacterController activeWorker;
         
         // Events
         public event Action<JobType> OnJobStarted;
@@ -219,7 +221,7 @@ namespace NaitikAndNitish.Jobs
         public List<JobData> GetAvailableJobs(CharacterType character)
         {
             List<JobData> available = new List<JobData>();
-            CharacterController controller = character == CharacterType.Naitik ? 
+            NaitikAndNitish.Player.CharacterController controller = character == CharacterType.Naitik ? 
                 GameManager.Instance.NController : GameManager.Instance.N2Controller;
             
             foreach (var job in jobDatabase.Values)
@@ -301,7 +303,7 @@ namespace NaitikAndNitish.Jobs
             dailyJobCounts.Clear();
         }
         
-        public void StartJob(JobType jobType, CharacterController worker)
+        public void StartJob(JobType jobType, NaitikAndNitish.Player.CharacterController worker)
         {
             JobData jobData = GetJobData(jobType);
             if (jobData == null) return;
@@ -399,7 +401,7 @@ namespace NaitikAndNitish.Jobs
             GameManager.Instance.SetGameState(GameState.FreeRoam);
         }
         
-        private int CalculateEarnings(JobType type, int baseEarnings, CharacterController worker)
+        private int CalculateEarnings(JobType type, int baseEarnings, NaitikAndNitish.Player.CharacterController worker)
         {
             JobData data = GetJobData(type);
             if (data == null) return baseEarnings;
@@ -490,10 +492,10 @@ namespace NaitikAndNitish.Jobs
     public abstract class JobBase
     {
         public JobData JobData { get; protected set; }
-        protected CharacterController worker;
+        protected NaitikAndNitish.Player.CharacterController worker;
         protected JobSystem jobSystem;
         
-        public virtual void Initialize(JobData data, CharacterController worker, JobSystem system)
+        public virtual void Initialize(JobData data, NaitikAndNitish.Player.CharacterController worker, JobSystem system)
         {
             JobData = data;
             this.worker = worker;

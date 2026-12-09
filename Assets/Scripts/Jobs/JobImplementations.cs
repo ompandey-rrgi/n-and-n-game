@@ -1,9 +1,12 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using NaitikAndNitish.Core;
 using NaitikAndNitish.Player;
+using NaitikAndNitish.World;
+using NaitikAndNitish.UI;
 
 namespace NaitikAndNitish.Jobs
 {
@@ -189,11 +192,11 @@ namespace NaitikAndNitish.Jobs
         public float duration = 5f;
         public int requiredRepeats = 3;
         
-        private CharacterController assignedWorker;
+        private NaitikAndNitish.Player.CharacterController assignedWorker;
         private System.Action<bool> onComplete;
         private int currentRepeats = 0;
         
-        public void StartTask(CharacterController worker, System.Action<bool> callback)
+        public void StartTask(NaitikAndNitish.Player.CharacterController worker, System.Action<bool> callback)
         {
             assignedWorker = worker;
             onComplete = callback;

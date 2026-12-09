@@ -1,9 +1,12 @@
 using UnityEngine;
 using NaitikAndNitish.Core;
+using NaitikAndNitish.Jobs;
+using NaitikAndNitish.World;
+using NaitikAndNitish.Heist;
 
 namespace NaitikAndNitish.Player
 {
-    public class NaitikController : CharacterController
+    public class NaitikController : NaitikAndNitish.Player.CharacterController
     {
         [Header("Naitik Specific")]
         [SerializeField] private Transform meleeAttackPoint;
@@ -153,7 +156,7 @@ namespace NaitikAndNitish.Player
         public void StartTaxiJob(TaxiJob job) { /* Handled by JobSystem */ }
         public void StartCleaningJob(CleaningJob job) { /* Handled by JobSystem */ }
         public void StartTeachingJob(TeachingJob job) { /* Handled by JobSystem */ }
-        public void StartThiefJob(ThiefJob job) { /* Handled by JobSystem */ }
+        public void StartPickpocketJob(PickpocketJob job) { /* Handled by JobSystem */ }
         
         public override void TeleportToPrisonExit()
         {

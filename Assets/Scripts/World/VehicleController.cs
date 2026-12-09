@@ -32,7 +32,7 @@ namespace NaitikAndNitish.World
         
         // Components
         private Rigidbody rb;
-        private CharacterController currentDriver;
+        private NaitikAndNitish.Player.CharacterController currentDriver;
         private bool isEngineRunning = false;
         
         // Input
@@ -83,7 +83,7 @@ namespace NaitikAndNitish.World
             }
         }
         
-        public void EnterVehicle(CharacterController driver)
+        public void EnterVehicle(NaitikAndNitish.Player.CharacterController driver)
         {
             currentDriver = driver;
             driver.gameObject.SetActive(false);
@@ -102,7 +102,7 @@ namespace NaitikAndNitish.World
             GameManager.Instance.UIManager.ShowNotification($"Entered {vehicleType}", 1f);
         }
         
-        public void ExitVehicle(CharacterController driver)
+        public void ExitVehicle(NaitikAndNitish.Player.CharacterController driver)
         {
             StopEngine();
             
@@ -224,25 +224,25 @@ namespace NaitikAndNitish.World
         
         private void OnTriggerEnter(Collider other)
         {
-            if (other.GetComponent<CharacterController>() != null && currentDriver == null)
+            if (other.GetComponent<NaitikAndNitish.Player.CharacterController>() != null && currentDriver == null)
             {
                 // Show enter prompt
                 var interactable = GetComponent<Interactable>();
                 if (interactable != null)
                 {
-                    interactable.OnPlayerEnterRange(other.GetComponent<CharacterController>());
+                    interactable.OnPlayerEnterRange(other.GetComponent<NaitikAndNitish.Player.CharacterController>());
                 }
             }
         }
         
         private void OnTriggerExit(Collider other)
         {
-            if (other.GetComponent<CharacterController>() != null)
+            if (other.GetComponent<NaitikAndNitish.Player.CharacterController>() != null)
             {
                 var interactable = GetComponent<Interactable>();
                 if (interactable != null)
                 {
-                    interactable.OnPlayerExitRange(other.GetComponent<CharacterController>());
+                    interactable.OnPlayerExitRange(other.GetComponent<NaitikAndNitish.Player.CharacterController>());
                 }
             }
         }

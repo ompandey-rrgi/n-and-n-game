@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +6,9 @@ using UnityEngine.UI;
 using TMPro;
 using NaitikAndNitish.Core;
 using NaitikAndNitish.Player;
+using NaitikAndNitish.World;
+using NaitikAndNitish.Jobs;
+using NaitikAndNitish.Heist;
 
 namespace NaitikAndNitish.UI
 {
@@ -273,7 +277,7 @@ namespace NaitikAndNitish.UI
             if (closeBtn != null) closeBtn.onClick.AddListener(() => { HideAllPanels(); onClose?.Invoke(); });
         }
         
-        public void ShowKitchenMenu(List<KitchenInteractable.Recipe> recipes, CharacterController player, System.Action<KitchenInteractable.Recipe> onCook, System.Action<KitchenInteractable.Recipe> onEat)
+        public void ShowKitchenMenu(List<KitchenInteractable.Recipe> recipes, NaitikAndNitish.Player.CharacterController player, System.Action<KitchenInteractable.Recipe> onCook, System.Action<KitchenInteractable.Recipe> onEat)
         {
             if (kitchenMenu == null) return;
             kitchenMenu.SetActive(true);
@@ -643,7 +647,7 @@ namespace NaitikAndNitish.UI
             // Choose correct dialogue options
         }
         
-        public void ShowQuestion(TeachingJob.Question question, System.Action<int> onAnswer)
+        public void ShowQuestion(Question question, System.Action<int> onAnswer)
         {
             if (questionPanel == null) return;
             questionPanel.SetActive(true);
@@ -679,7 +683,7 @@ namespace NaitikAndNitish.UI
             }
         }
         
-        public void ShowFilingTask(JobImplementations.FilingTask task, System.Action<bool> onSorted)
+        public void ShowFilingTask(FilingTask task, System.Action<bool> onSorted)
         {
             if (filingTaskPanel == null) return;
             filingTaskPanel.SetActive(true);

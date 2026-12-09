@@ -59,7 +59,7 @@ namespace NaitikAndNitish.World
             }
         }
         
-        protected override void HandleDoorInteraction(CharacterController player)
+        protected override void HandleDoorInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             if (isLocked)
             {
@@ -86,7 +86,7 @@ namespace NaitikAndNitish.World
             }
         }
         
-        public void OpenDoor(CharacterController player)
+        public void OpenDoor(NaitikAndNitish.Player.CharacterController player)
         {
             if (isTransitioning) return;
             
@@ -132,7 +132,7 @@ namespace NaitikAndNitish.World
             promptText = "Enter";
         }
         
-        private void EnterBuilding(CharacterController player)
+        private void EnterBuilding(NaitikAndNitish.Player.CharacterController player)
         {
             WorldManager.Instance.currentLocation = targetLocation;
             
@@ -169,7 +169,7 @@ namespace NaitikAndNitish.World
             GameManager.Instance.UIManager.ShowNotification($"Entered {buildingID}", 2f);
         }
         
-        private void ExitBuilding(CharacterController player)
+        private void ExitBuilding(NaitikAndNitish.Player.CharacterController player)
         {
             WorldManager.Instance.ReturnToOpenWorld(exteriorExitPoint?.position);
             
@@ -207,7 +207,7 @@ namespace NaitikAndNitish.World
         }
         
         // For heist - forced entry
-        public void ForceOpen(CharacterController player)
+        public void ForceOpen(NaitikAndNitish.Player.CharacterController player)
         {
             isLocked = false;
             OpenDoor(player);

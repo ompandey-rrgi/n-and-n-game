@@ -75,7 +75,7 @@ namespace NaitikAndNitish.World
             });
         }
         
-        protected override void HandleKitchenInteraction(CharacterController player)
+        protected override void HandleKitchenInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             if (isRestaurantKitchen)
             {
@@ -92,7 +92,7 @@ namespace NaitikAndNitish.World
             player.EndInteraction();
         }
         
-        private void StartCooking(CharacterController player, Recipe recipe)
+        private void StartCooking(NaitikAndNitish.Player.CharacterController player, Recipe recipe)
         {
             // Check ingredients
             foreach (var ingredient in recipe.ingredients)
@@ -134,7 +134,7 @@ namespace NaitikAndNitish.World
             Invoke(() => FinishCooking(player, recipe), recipe.cookTime);
         }
         
-        private void FinishCooking(CharacterController player, Recipe recipe)
+        private void FinishCooking(NaitikAndNitish.Player.CharacterController player, Recipe recipe)
         {
             isCooking = false;
             
@@ -148,7 +148,7 @@ namespace NaitikAndNitish.World
             player.AddStat(StatType.Intelligence, 1);
         }
         
-        private void EatFood(CharacterController player, Recipe recipe)
+        private void EatFood(NaitikAndNitish.Player.CharacterController player, Recipe recipe)
         {
             string foodID = $"cooked_{recipe.name.ToLower().Replace(" ", "_")}";
             
@@ -175,7 +175,7 @@ namespace NaitikAndNitish.World
             GameManager.Instance.UIManager.ShowNotification($"Ate {recipe.name}. Health +{recipe.healthRestore}, Stamina +{recipe.staminaRestore}", 3f);
         }
         
-        private void OrderFood(CharacterController player, Recipe recipe)
+        private void OrderFood(NaitikAndNitish.Player.CharacterController player, Recipe recipe)
         {
             CharacterType activeChar = GameManager.Instance.ActiveCharacter;
             int cost = mealCost + (recipe.healthRestore + recipe.staminaRestore) / 2;

@@ -21,14 +21,14 @@ namespace NaitikAndNitish.World
         [SerializeField] private Material highlightMaterial;
         
         [Header("Events")]
-        public UnityEvent<CharacterController> OnInteractionStart;
-        public UnityEvent<CharacterController> OnInteractionComplete;
-        public UnityEvent<CharacterController> OnInteractionCancel;
+        public UnityEvent<NaitikAndNitish.Player.CharacterController> OnInteractionStart;
+        public UnityEvent<NaitikAndNitish.Player.CharacterController> OnInteractionComplete;
+        public UnityEvent<NaitikAndNitish.Player.CharacterController> OnInteractionCancel;
         
         private Material originalMaterial;
         private Renderer objectRenderer;
         private bool isPlayerInRange = false;
-        private CharacterController currentInteractor;
+        private NaitikAndNitish.Player.CharacterController currentInteractor;
         private float interactionTimer = 0f;
         private bool isInteracting = false;
         
@@ -65,7 +65,7 @@ namespace NaitikAndNitish.World
             }
         }
         
-        public virtual void OnPlayerEnterRange(CharacterController player)
+        public virtual void OnPlayerEnterRange(NaitikAndNitish.Player.CharacterController player)
         {
             if (requireSpecificCharacter && player.GetType().Name != GetCharacterControllerType(requiredCharacter))
                 return;
@@ -78,7 +78,7 @@ namespace NaitikAndNitish.World
             Highlight(true);
         }
         
-        public virtual void OnPlayerExitRange(CharacterController player)
+        public virtual void OnPlayerExitRange(NaitikAndNitish.Player.CharacterController player)
         {
             isPlayerInRange = false;
             ShowPrompt(false);
@@ -90,7 +90,7 @@ namespace NaitikAndNitish.World
             }
         }
         
-        public virtual void Interact(CharacterController player)
+        public virtual void Interact(NaitikAndNitish.Player.CharacterController player)
         {
             if (requireSpecificCharacter && player.GetType().Name != GetCharacterControllerType(requiredCharacter))
             {
@@ -149,7 +149,7 @@ namespace NaitikAndNitish.World
                 ShowPrompt(true);
         }
         
-        protected virtual void HandleInteractionEffect(CharacterController player)
+        protected virtual void HandleInteractionEffect(NaitikAndNitish.Player.CharacterController player)
         {
             // Override in derived classes for specific effects
             switch (interactionType)
@@ -200,72 +200,72 @@ namespace NaitikAndNitish.World
         }
         
         // Interaction handlers - override in specific interactables
-        protected virtual void HandleBedInteraction(CharacterController player)
+        protected virtual void HandleBedInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.UIManager.ShowSleepMenu();
         }
         
-        protected virtual void HandleSofaInteraction(CharacterController player)
+        protected virtual void HandleSofaInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.UIManager.ShowSofaMenu();
         }
         
-        protected virtual void HandleTVInteraction(CharacterController player)
+        protected virtual void HandleTVInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.UIManager.ShowTVChannels();
         }
         
-        protected virtual void HandleKitchenInteraction(CharacterController player)
+        protected virtual void HandleKitchenInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.UIManager.ShowKitchenMenu();
         }
         
-        protected virtual void HandleDoorInteraction(CharacterController player)
+        protected virtual void HandleDoorInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             // Handled by Door script
         }
         
-        protected virtual void HandleJobBoardInteraction(CharacterController player)
+        protected virtual void HandleJobBoardInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.UIManager.OpenJobBoard();
         }
         
-        protected virtual void HandleShopInteraction(CharacterController player)
+        protected virtual void HandleShopInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.UIManager.OpenShop(GetComponent<ShopInventory>());
         }
         
-        protected virtual void HandleNPCInteraction(CharacterController player)
+        protected virtual void HandleNPCInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GetComponent<NPCDialogue>()?.StartDialogue(player);
         }
         
-        protected virtual void HandleVehicleInteraction(CharacterController player)
+        protected virtual void HandleVehicleInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GetComponent<VehicleController>()?.EnterVehicle(player);
         }
         
-        protected virtual void HandleATMInteraction(CharacterController player)
+        protected virtual void HandleATMInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.UIManager.OpenATM();
         }
         
-        protected virtual void HandleVaultInteraction(CharacterController player)
+        protected virtual void HandleVaultInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.HeistSystem.InteractWithVault(player);
         }
         
-        protected virtual void HandleTransformerInteraction(CharacterController player)
+        protected virtual void HandleTransformerInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.HeistSystem.InteractWithTransformer(player);
         }
         
-        protected virtual void HandleGuardInteraction(CharacterController player)
+        protected virtual void HandleGuardInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.HeistSystem.InteractWithGuard(player);
         }
         
-        protected virtual void HandleBoatInteraction(CharacterController player)
+        protected virtual void HandleBoatInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             GameManager.Instance.HeistSystem.TriggerBoatEscape();
         }

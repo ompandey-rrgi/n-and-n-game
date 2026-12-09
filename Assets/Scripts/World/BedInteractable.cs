@@ -24,7 +24,7 @@ namespace NaitikAndNitish.World
             promptText = isOwnedBed ? "Sleep (Pass Time)" : "Rest";
         }
         
-        protected override void HandleBedInteraction(CharacterController player)
+        protected override void HandleBedInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             if (isOwnedBed || player.Stats.GetStat(StatType.Charisma) >= 3) // Can sleep anywhere with high charisma
             {
@@ -38,7 +38,7 @@ namespace NaitikAndNitish.World
             }
         }
         
-        private void StartSleep(CharacterController player)
+        private void StartSleep(NaitikAndNitish.Player.CharacterController player)
         {
             // Teleport to bed position
             if (sleepPosition != null)
@@ -77,7 +77,7 @@ namespace NaitikAndNitish.World
             player.EndInteraction();
         }
         
-        private void StartRest(CharacterController player)
+        private void StartRest(NaitikAndNitish.Player.CharacterController player)
         {
             if (sleepPosition != null)
             {

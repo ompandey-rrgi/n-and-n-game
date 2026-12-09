@@ -216,7 +216,7 @@ namespace NaitikAndNitish.World
             return itemsForSale.Find(i => i.itemID == itemID);
         }
         
-        public int GetPrice(string itemID, CharacterController buyer)
+        public int GetPrice(string itemID, NaitikAndNitish.Player.CharacterController buyer)
         {
             var item = GetItem(itemID);
             if (item == null) return -1;
@@ -237,7 +237,7 @@ namespace NaitikAndNitish.World
             return Mathf.RoundToInt(price);
         }
         
-        public bool CanAfford(string itemID, CharacterController buyer)
+        public bool CanAfford(string itemID, NaitikAndNitish.Player.CharacterController buyer)
         {
             int price = GetPrice(itemID, buyer);
             CharacterType charType = buyer is NaitikController ? CharacterType.Naitik : CharacterType.Nitish;
@@ -245,7 +245,7 @@ namespace NaitikAndNitish.World
             return cash >= price;
         }
         
-        public bool PurchaseItem(string itemID, CharacterController buyer)
+        public bool PurchaseItem(string itemID, NaitikAndNitish.Player.CharacterController buyer)
         {
             int price = GetPrice(itemID, buyer);
             if (price < 0) return false;
@@ -262,7 +262,7 @@ namespace NaitikAndNitish.World
             return true;
         }
         
-        public int SellItem(string itemID, CharacterController seller, int quantity = 1)
+        public int SellItem(string itemID, NaitikAndNitish.Player.CharacterController seller, int quantity = 1)
         {
             if (!seller.HasItem(itemID, quantity)) return 0;
             

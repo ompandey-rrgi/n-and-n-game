@@ -36,7 +36,7 @@ namespace NaitikAndNitish.Heist
         // Components
         private NavMeshAgent agent;
         private Animator animator;
-        private CharacterController target;
+        private NaitikAndNitish.Player.CharacterController target;
         
         // State
         private AIState currentState = AIState.Patrol;
@@ -146,7 +146,7 @@ namespace NaitikAndNitish.Heist
                 }
                 
                 // Hear player (if running close)
-                if (dist < 5f && target.GetComponent<CharacterController>().GetType().GetField("isRunning")?.GetValue(target) as bool? == true)
+                if (dist < 5f && target.GetComponent<NaitikAndNitish.Player.CharacterController>().GetType().GetField("isRunning")?.GetValue(target) as bool? == true)
                 {
                     if (currentState == AIState.Patrol)
                     {
@@ -289,7 +289,7 @@ namespace NaitikAndNitish.Heist
             
             if (target != null && Vector3.Distance(transform.position, target.transform.position) <= attackRange * 1.2f)
             {
-                target.GetComponent<CharacterController>()?.AddStat(StatType.Strength, 0); // Placeholder for damage
+                target.GetComponent<NaitikAndNitish.Player.CharacterController>()?.AddStat(StatType.Strength, 0); // Placeholder for damage
                 // target.TakeDamage(meleeDamage);
             }
         }
@@ -413,7 +413,7 @@ namespace NaitikAndNitish.Heist
         
         public void SetTarget(Transform newTarget)
         {
-            target = newTarget.GetComponent<CharacterController>();
+            target = newTarget.GetComponent<NaitikAndNitish.Player.CharacterController>();
             if (target != null)
             {
                 Alert();

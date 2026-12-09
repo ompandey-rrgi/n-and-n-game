@@ -148,7 +148,7 @@ namespace NaitikAndNitish.Core
             {
                 naitikObj = CreateCharacterCapsule("Naitik", Color.blue);
                 naitikObj.AddComponent<NaitikController>();
-                naitikObj.AddComponent<CharacterController>(); // Unity's CC
+                naitikObj.AddComponent<NaitikAndNitish.Player.CharacterController>(); // Unity's CC
                 naitikObj.AddComponent<Rigidbody>();
                 naitikObj.layer = LayerMask.NameToLayer("Player");
             }
@@ -166,7 +166,7 @@ namespace NaitikAndNitish.Core
             {
                 nitishObj = CreateCharacterCapsule("Nitish", Color.green);
                 nitishObj.AddComponent<NitishController>();
-                nitishObj.AddComponent<CharacterController>();
+                nitishObj.AddComponent<NaitikAndNitish.Player.CharacterController>();
                 nitishObj.AddComponent<Rigidbody>();
                 nitishObj.layer = LayerMask.NameToLayer("Player");
             }
@@ -186,10 +186,10 @@ namespace NaitikAndNitish.Core
             capsule.transform.localPosition = Vector3.up;
             capsule.transform.localScale = new Vector3(1f, 1.8f, 1f);
             capsule.GetComponent<Renderer>().material.color = color;
-            Destroy(capsule.GetComponent<CapsuleCollider>()); // Use CharacterController instead
+            Destroy(capsule.GetComponent<CapsuleCollider>()); // Use NaitikAndNitish.Player.CharacterController instead
             
-            // CharacterController
-            var cc = obj.AddComponent<CharacterController>();
+            // NaitikAndNitish.Player.CharacterController
+            var cc = obj.AddComponent<NaitikAndNitish.Player.CharacterController>();
             cc.height = 1.8f;
             cc.radius = 0.4f;
             cc.center = Vector3.up * 0.9f;
@@ -379,11 +379,11 @@ namespace NaitikAndNitish.Core
                 new Vector3(-15, 0, -15)
             };
             
-            JobImplementations.CleaningType[] types = {
-                JobImplementations.CleaningType.Mop,
-                JobImplementations.CleaningType.Dust,
-                JobImplementations.CleaningType.Trash,
-                JobImplementations.CleaningType.Organize
+            CleaningType[] types = {
+                CleaningType.Mop,
+                CleaningType.Dust,
+                CleaningType.Trash,
+                CleaningType.Organize
             };
             
             for (int i = 0; i < positions.Length; i++)
@@ -394,7 +394,7 @@ namespace NaitikAndNitish.Core
                 task.tag = "CleaningTask";
                 task.layer = LayerMask.NameToLayer("Interactable");
                 
-                var cleaningTask = task.AddComponent<JobImplementations.CleaningTask>();
+                var cleaningTask = task.AddComponent<CleaningTask>();
                 cleaningTask.taskName = $"Clean {types[i]}";
                 cleaningTask.type = types[i];
                 cleaningTask.requiredRepeats = 3;

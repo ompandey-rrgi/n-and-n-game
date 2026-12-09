@@ -1,9 +1,11 @@
 using UnityEngine;
 using NaitikAndNitish.Core;
+using NaitikAndNitish.Jobs;
+using NaitikAndNitish.World;
 
 namespace NaitikAndNitish.Player
 {
-    public class NitishController : CharacterController
+    public class NitishController : NaitikAndNitish.Player.CharacterController
     {
         [Header("Nitish Specific")]
         [SerializeField] private Transform cookingPoint;

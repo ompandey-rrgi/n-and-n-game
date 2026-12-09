@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using NaitikAndNitish.Core;
@@ -37,8 +38,8 @@ namespace NaitikAndNitish.Core
         [SerializeField] private EndingType chosenEnding = EndingType.None;
         
         [Header("References")]
-        [SerializeField] private CharacterController naitikController;
-        [SerializeField] private CharacterController nitishController;
+        [SerializeField] private NaitikAndNitish.Player.CharacterController naitikController;
+        [SerializeField] private NaitikAndNitish.Player.CharacterController nitishController;
         [SerializeField] private CameraController cameraController;
         
         // Systems
@@ -72,8 +73,8 @@ namespace NaitikAndNitish.Core
         public bool NitishReleased => nitishReleased;
         public bool HeistPrepared => heistPrepared;
         public EndingType ChosenEnding => chosenEnding;
-        public CharacterController NController => naitikController;
-        public CharacterController N2Controller => nitishController;
+        public NaitikAndNitish.Player.CharacterController NController => naitikController;
+        public NaitikAndNitish.Player.CharacterController N2Controller => nitishController;
         public JobSystem JobSystem => jobSystem;
         public HeistSystem HeistSystem => heistSystem;
         public WorldManager WorldManager => worldManager;
@@ -231,7 +232,7 @@ namespace NaitikAndNitish.Core
         private void PerformCharacterSwitch(CharacterType newCharacter)
         {
             // Save current character state
-            CharacterController currentController = GetActiveController();
+            NaitikAndNitish.Player.CharacterController currentController = GetActiveController();
             if (currentController != null)
             {
                 currentController.SaveState();
@@ -240,7 +241,7 @@ namespace NaitikAndNitish.Core
             
             // Activate new character
             activeCharacter = newCharacter;
-            CharacterController newController = GetActiveController();
+            NaitikAndNitish.Player.CharacterController newController = GetActiveController();
             if (newController != null)
             {
                 newController.gameObject.SetActive(true);
@@ -258,7 +259,7 @@ namespace NaitikAndNitish.Core
             Debug.Log($"[GameManager] Switched to {newCharacter}");
         }
         
-        public CharacterController GetActiveController()
+        public NaitikAndNitish.Player.CharacterController GetActiveController()
         {
             return activeCharacter == CharacterType.Naitik ? naitikController : nitishController;
         }

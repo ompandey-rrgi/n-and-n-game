@@ -1,9 +1,12 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using NaitikAndNitish.Core;
 using NaitikAndNitish.Player;
+using NaitikAndNitish.UI;
+using NaitikAndNitish.Jobs;
 
 namespace NaitikAndNitish.Heist
 {
@@ -122,7 +125,7 @@ namespace NaitikAndNitish.Heist
             }
         }
         
-        public void InteractWithGuard(CharacterController player)
+        public void InteractWithGuard(NaitikAndNitish.Player.CharacterController player)
         {
             if (currentPhase != HeistPhase.NeutralizeGuard) return;
             
@@ -171,7 +174,7 @@ namespace NaitikAndNitish.Heist
             AdvancePhase(HeistPhase.DisableTransformer);
         }
         
-        public void InteractWithTransformer(CharacterController player)
+        public void InteractWithTransformer(NaitikAndNitish.Player.CharacterController player)
         {
             if (currentPhase != HeistPhase.DisableTransformer) return;
             if (transformerDisabled) return;
@@ -195,7 +198,7 @@ namespace NaitikAndNitish.Heist
             }
         }
         
-        public void InteractWithVault(CharacterController player)
+        public void InteractWithVault(NaitikAndNitish.Player.CharacterController player)
         {
             if (currentPhase != HeistPhase.EnterVault) return;
             if (vaultOpened) return;
@@ -414,7 +417,7 @@ namespace NaitikAndNitish.Heist
         
         private void OnTriggerEnter(Collider other)
         {
-            if (other.GetComponent<CharacterController>() != null)
+            if (other.GetComponent<NaitikAndNitish.Player.CharacterController>() != null)
             {
                 heistSystem.CollectMoneyBag(value);
                 Destroy(gameObject);

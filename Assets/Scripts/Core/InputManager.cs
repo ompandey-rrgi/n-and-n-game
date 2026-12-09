@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -271,7 +272,7 @@ namespace NaitikAndNitish.Core
             }
         }
         
-        // Public getters for CharacterController
+        // Public getters for NaitikAndNitish.Player.CharacterController
         public Vector2 GetMoveInput() => moveInput;
         public Vector2 GetLookInput() => lookInput;
         public bool IsRunning() => isRunning;

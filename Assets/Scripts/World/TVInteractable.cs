@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Video;
@@ -49,7 +50,7 @@ namespace NaitikAndNitish.World
             channels.Add(new TVChannel { name = "Documentary", description = "Nature & history docs", videoClip = null });
         }
         
-        protected override void HandleTVInteraction(CharacterController player)
+        protected override void HandleTVInteraction(NaitikAndNitish.Player.CharacterController player)
         {
             if (!isTVOn)
             {
